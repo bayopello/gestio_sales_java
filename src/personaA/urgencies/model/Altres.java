@@ -36,8 +36,7 @@ public class Altres extends Pacient {
      */
     @Override
     public double calcularGrau() {
-        // TODO Persona A
-        return 0;
+        return calcularGrauBase();
     }
 
     /** @return {@link Especialitat#ALTRES} */
@@ -46,9 +45,11 @@ public class Altres extends Pacient {
         return Especialitat.ALTRES;
     }
 
+    /**
+     * @return les dades comunes i les pròpies de l'especialitat
+     */
     @Override
     public String toString() {
-        // TODO Persona A
-        return super.toString();
+        return super.toString() + " | descripció: " + descripcio;
     }
 }
