@@ -36,8 +36,7 @@ public class Traumatologia extends Pacient {
      */
     @Override
     public double calcularGrau() {
-        // TODO Persona A
-        return 0;
+        return calcularGrauBase();
     }
 
     /** @return {@link Especialitat#TRAUMATOLOGIA} */
@@ -46,9 +45,12 @@ public class Traumatologia extends Pacient {
         return Especialitat.TRAUMATOLOGIA;
     }
 
+    /**
+     * @return les dades comunes i les pròpies de l'especialitat
+     */
     @Override
     public String toString() {
-        // TODO Persona A
-        return super.toString();
+        return super.toString() + " | zona de la lesió: " + zonaLesio;
     }
 }
+
