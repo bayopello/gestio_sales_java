@@ -46,8 +46,14 @@ public class Ginecologia extends Pacient {
      */
     @Override
     public double calcularGrau() {
-        // TODO Persona A
-        return 0;
+        double grau = calcularGrauBase();
+        if (primerFill) {
+            grau += 0.3;
+        }
+        if (diabetisGestacional) {
+            grau += 0.5;
+        }
+        return grau;
     }
 
     /** @return {@link Especialitat#GINECOLOGIA} */
@@ -56,9 +62,13 @@ public class Ginecologia extends Pacient {
         return Especialitat.GINECOLOGIA;
     }
 
+    /**
+     * @return les dades comunes i les pròpies de l'especialitat
+     */
     @Override
     public String toString() {
-        // TODO Persona A
-        return super.toString();
+        return super.toString()
+                + " | primer fill: " + (primerFill ? "sí" : "no")
+                + ", diabetis gestacional: " + (diabetisGestacional ? "sí" : "no");
     }
 }
