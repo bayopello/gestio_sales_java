@@ -6,6 +6,10 @@ import java.io.Serializable;
  * Pacient que espera a la sala d'urgències. Classe base abstracta de les
  * quatre especialitats.
  *
+ * <p>El grau d'urgència val 0 fins que es fa el cribratge
+ * ({@link #assignarGrau()}). Llavors es calcula amb {@link #calcularGrau()},
+ * que cada subclasse redefineix per afegir-hi els seus punts extra.</p>
+ *
  * @author Persona A
  */
 public abstract class Pacient implements Serializable {
@@ -74,12 +78,13 @@ public abstract class Pacient implements Serializable {
 
     /**
      * Calcula la part del grau que depèn de l'edat (edat / 20).
+     * Es divideix per 20.0 (i no per 20) perquè la divisió sigui real:
+     * 17 / 20 = 0 però 17 / 20.0 = 0.85.
      *
      * @return grau base
      */
     protected double calcularGrauBase() {
-        // TODO Persona A
-        return 0;
+        return edat / 20.0;
     }
 
     /**
@@ -97,10 +102,12 @@ public abstract class Pacient implements Serializable {
 
     /**
      * Fa el cribratge: calcula i desa el grau d'urgència i marca el
-     * pacient com a cribrat.
+     * pacient com a cribrat. Com que {@link #calcularGrau()} és abstracte,
+     * s'executa la versió de la subclasse (polimorfisme).
      */
     public void assignarGrau() {
-        // TODO Persona A
+        grauUrgencia = calcularGrau();
+        cribrat = true;
     }
 
     /**
@@ -109,7 +116,7 @@ public abstract class Pacient implements Serializable {
      * @param punts punts a sumar
      */
     public void incrementarGrau(double punts) {
-        // TODO Persona A
+        grauUrgencia += punts;
     }
 
     /**
@@ -117,7 +124,16 @@ public abstract class Pacient implements Serializable {
      */
     @Override
     public String toString() {
-        // TODO Persona A: ajustar el format
-        return codi + " - " + nom + " (" + edat + " anys)";
+        String grau;
+        if (cribrat) {
+            grau = String.format("%.2f", grauUrgencia);
+        } else {
+            grau = "pendent de cribratge";
+        }
+        return "[" + getEspecialitat() + "] " + codi + " - " + nom
+                + ", " + edat + " anys"
+                + ", al·lèrgia: " + (alergia ? "sí" : "no")
+                + ", grau: " + grau;
     }
 }
+
