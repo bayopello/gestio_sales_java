@@ -37,8 +37,8 @@ public class Cardiologia extends Pacient {
      */
     @Override
     public double calcularGrau() {
-        // TODO Persona A
-        return 0;
+        // minutsSimptomes / 5 és divisió entera: 22 / 5 = 4 blocs de 5 minuts
+        return calcularGrauBase() + 0.1 * (minutsSimptomes / 5);
     }
 
     /** @return {@link Especialitat#CARDIOLOGIA} */
@@ -47,9 +47,12 @@ public class Cardiologia extends Pacient {
         return Especialitat.CARDIOLOGIA;
     }
 
+    /**
+     * @return les dades comunes i les pròpies de l'especialitat
+     */
     @Override
     public String toString() {
-        // TODO Persona A
-        return super.toString();
+        return super.toString() + " | minuts des dels símptomes: " + minutsSimptomes;
     }
 }
+
